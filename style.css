@@ -68,13 +68,6 @@ a:hover {
 #leaf-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 99; }
 .particle-flower { position: absolute; background-size: contain; background-repeat: no-repeat; animation: particleFall 18s linear infinite; filter: blur(0.3px); }
 
-.ratio-3-4 {
-    aspect-ratio: 3 / 4 !important;
-    object-fit: cover !important;
-    width: 100% !important;
-    height: auto !important;
-}
-
 /* --- COVER / HERO SECTION --- */
 #cover-page {
     background-image: url('photo/foto1.png'), radial-gradient(circle at 50% 50%, #FFF8F8 0%, #F8D8DA 100%);
@@ -495,69 +488,61 @@ a:hover {
 .timeline-content h4 { font-family: var(--font-subheading); font-weight: 700; margin: 5px 0 10px 0; color: var(--color-heading); font-size: 1.25rem; }
 .timeline-content p { font-size: 0.85rem; line-height: 1.75; margin: 0; color: var(--color-body); text-align: justify; font-weight: 400; }
 
-/* --- GALLERY (1 FOTO PER SLIDE, AUTO-SLIDE & BISA DIGESER) --- */
+/* --- GALLERY SLIDER (SESUAI CONTOH LUXURY SLIDER VIEWPORT) --- */
 .gallery-section { padding: 65px 25px; border-top: 1px solid var(--color-border); }
-.gallery-slider-container {
-    position: relative;
-    max-width: 340px;
+.slider-viewport { 
+    position: relative; 
+    max-width: 420px; 
     margin: 25px auto 0 auto;
-    display: flex;
-    align-items: center;
-}
-.gallery-slider {
-    display: flex;
-    width: 100%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    border-radius: 22px;
-    border: 2px solid var(--color-border);
-    box-shadow: 0 15px 40px rgba(138, 36, 54, 0.14);
-    background-color: #ffffff;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
-}
-.gallery-slider::-webkit-scrollbar {
-    display: none;
-}
-.gallery-slide {
-    flex: 0 0 100%;
-    width: 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-}
-.gallery-slide .gallery-item {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    cursor: pointer;
-}
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
+    overflow: hidden; 
+    border-radius: 24px; 
+    box-shadow: 0 15px 40px rgba(138, 36, 54, 0.12); 
     border: 1px solid var(--color-border);
-    background: rgba(255, 255, 255, 0.92);
-    color: var(--color-heading);
-    box-shadow: 0 6px 18px rgba(138, 36, 54, 0.18);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition-smooth);
+    background-color: #ffffff;
 }
-.carousel-btn:hover {
+.slider-track { 
+    display: flex; 
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); 
+}
+.slide-item { 
+    min-width: 100%; 
+    padding: 0; 
+}
+.slide-nav { 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    background: rgba(255, 255, 255, 0.85); 
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(138, 36, 54, 0.12); 
+    width: 44px; 
+    height: 44px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    font-size: 0.95rem; 
+    z-index: 10; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-heading);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.slide-nav:hover {
     background: var(--color-primary);
     color: #ffffff;
 }
-.prev-btn { left: 10px; }
-.next-btn { right: 10px; }
+.slide-nav.prev { left: 16px; }
+.slide-nav.next { right: 16px; }
+
+.gallery-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover; 
+    display: block;
+    border-radius: 24px; 
+    cursor: pointer;
+}
 
 .gallery-dots {
     display: flex;
@@ -566,18 +551,18 @@ a:hover {
     margin-top: 16px;
 }
 .gallery-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background-color: var(--color-border);
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: var(--transition-smooth);
+    transition: all 0.4s ease;
 }
 .gallery-dot.active {
     background-color: var(--color-primary);
-    width: 24px;
+    width: 22px;
     border-radius: 10px;
 }
 .gallery-swipe-hint {
@@ -660,9 +645,9 @@ a:hover {
 }
 .gift-box .copy-button:hover { background: linear-gradient(135deg, #A63F4E, #8A2436) !important; transform: translateY(-1px); }
 
-/* --- FOOTER --- */
+/* --- FOOTER (POWERED BY KECIL SEPERTI KAKI SURAT) --- */
 .card-footer {
-    padding: 55px 20px 35px 20px;
+    padding: 50px 20px 28px 20px;
     color: #ffffff;
     z-index: 2;
     text-align: center;
@@ -670,15 +655,18 @@ a:hover {
 .footer-thanks {
     font-family: var(--font-heading);
     font-size: 3.2rem;
-    margin: 0 0 18px 0;
+    margin: 0 0 22px 0;
     color: #ffffff;
+    line-height: 1.1;
 }
 .footer-credit {
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-body) !important;
+    font-size: 0.7rem !important;
+    font-weight: 300;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.78);
     margin: 0;
+    text-transform: none;
 }
 .footer-credit span {
     font-weight: 600;
