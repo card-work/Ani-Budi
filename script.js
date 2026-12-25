@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     // === CONFIG: Google Apps Script Endpoint ===
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyuEzatakueaUIPAOf-LZ4Xma1Ee6Ess8cJsADBoQZsMhoxsf5wd6NIM93-SZsJuvn/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw4Y5vQ5t9ZQrPtvWrZDuP6Bm2Cev_U5ooaWnpPFr7zC_zF3zmJRSJpdyA7KBrzuAB/exec";
 
     // --- DOM Element Selections ---
     const coverPage = document.getElementById('cover-page');
