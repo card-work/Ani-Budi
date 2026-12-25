@@ -565,12 +565,6 @@ a:hover {
     width: 22px;
     border-radius: 10px;
 }
-.gallery-swipe-hint {
-    font-size: 0.78rem;
-    color: var(--color-caption);
-    margin: 10px 0 0 0;
-    font-style: italic;
-}
 
 /* --- BUKU TAMU & RSVP --- */
 .guestbook-section { padding: 65px 30px; border-top: 1px solid var(--color-border); }
