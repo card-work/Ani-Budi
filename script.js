@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     // === CONFIG: Google Apps Script Endpoint ===
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5PIC0ANxcrIt6STbgTfKZIxoJ64JxBGfOYwY86HWhhE6ea3ttKzzifdxZn6ZeciPM/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw4Y5vQ5t9ZQrPtvWrZDuP6Bm2Cev_U5ooaWnpPFr7zC_zF3zmJRSJpdyA7KBrzuAB/exec";
 
     // --- DOM Element Selections ---
     const coverPage = document.getElementById('cover-page');
@@ -114,22 +114,92 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
 
-    // --- Gallery Horizontal Carousel Navigation ---
-    const galleryCarousel = document.getElementById('gallery-carousel');
+    // --- Gallery Slider (1 Foto Tampil, Otomatis Bergerak & Bisa Digeser) ---
+    const gallerySlider = document.getElementById('gallery-slider');
     const prevBtn = document.getElementById('gallery-prev');
     const nextBtn = document.getElementById('gallery-next');
+    const dotsContainer = document.getElementById('gallery-dots');
 
-    if (galleryCarousel && prevBtn && nextBtn) {
-        const scrollAmount = () => {
-            const slide = galleryCarousel.querySelector('.gallery-slide');
-            return slide ? slide.offsetWidth + 16 : 280;
-        };
-        prevBtn.addEventListener('click', () => {
-            galleryCarousel.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+    if (gallerySlider) {
+        const slides = gallerySlider.querySelectorAll('.gallery-slide');
+        let currentIndex = 0;
+        let autoSlideTimer;
+
+        // Buat titik indikator
+        if (dotsContainer) {
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = idx === 0 ? 'gallery-dot active' : 'gallery-dot';
+                dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+                dot.addEventListener('click', () => {
+                    goToSlide(idx);
+                    resetAutoSlide();
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateDots(index) {
+            if (!dotsContainer) return;
+            dotsContainer.querySelectorAll('.gallery-dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === index);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            gallerySlider.scrollTo({
+                left: currentIndex * gallerySlider.clientWidth,
+                behavior: 'smooth'
+            });
+            updateDots(currentIndex);
+        }
+
+        function startAutoSlide() {
+            autoSlideTimer = setInterval(() => {
+                goToSlide(currentIndex + 1);
+            }, 3500);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideTimer);
+            startAutoSlide();
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                goToSlide(currentIndex - 1);
+                resetAutoSlide();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                goToSlide(currentIndex + 1);
+                resetAutoSlide();
+            });
+        }
+
+        // Sinkronkan indikator saat pengguna menggeser manual
+        let scrollTimeout;
+        gallerySlider.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                const newIndex = Math.round(gallerySlider.scrollLeft / gallerySlider.clientWidth);
+                if (newIndex !== currentIndex && newIndex >= 0 && newIndex < slides.length) {
+                    currentIndex = newIndex;
+                    updateDots(currentIndex);
+                }
+            }, 100);
         });
-        nextBtn.addEventListener('click', () => {
-            galleryCarousel.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
-        });
+
+        // Jeda auto-slide saat disentuh/di-hover
+        gallerySlider.addEventListener('touchstart', () => clearInterval(autoSlideTimer), { passive: true });
+        gallerySlider.addEventListener('touchend', () => resetAutoSlide(), { passive: true });
+        gallerySlider.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+        gallerySlider.addEventListener('mouseleave', () => resetAutoSlide());
+
+        startAutoSlide();
     }
 
     // --- RSVP Forms & Google Spreadsheet Interactivity ---
