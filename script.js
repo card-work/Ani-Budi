@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     // === CONFIG: Google Apps Script Endpoint ===
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzw4Y5vQ5t9ZQrPtvWrZDuP6Bm2Cev_U5ooaWnpPFr7zC_zF3zmJRSJpdyA7KBrzuAB/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyuEzatakueaUIPAOf-LZ4Xma1Ee6Ess8cJsADBoQZsMhoxsf5wd6NIM93-SZsJuvn/exec";
 
     // --- DOM Element Selections ---
     const coverPage = document.getElementById('cover-page');
@@ -114,16 +114,19 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
 
-    // --- Gallery Slider (1 Foto Tampil, Otomatis Bergerak & Bisa Digeser) ---
-    const gallerySlider = document.getElementById('gallery-slider');
+    // --- Gallery Slider Track (1 Foto Per Slide, Auto-Slide & Swipeable) ---
+    const sliderTrack = document.getElementById('gallery-track');
     const prevBtn = document.getElementById('gallery-prev');
     const nextBtn = document.getElementById('gallery-next');
     const dotsContainer = document.getElementById('gallery-dots');
 
-    if (gallerySlider) {
-        const slides = gallerySlider.querySelectorAll('.gallery-slide');
+    if (sliderTrack) {
+        const slides = sliderTrack.querySelectorAll('.slide-item');
+        const totalSlides = slides.length;
         let currentIndex = 0;
         let autoSlideTimer;
+        let startX = 0;
+        let endX = 0;
 
         // Buat titik indikator
         if (dotsContainer) {
@@ -139,20 +142,17 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
 
-        function updateDots(index) {
+        function updateDots() {
             if (!dotsContainer) return;
             dotsContainer.querySelectorAll('.gallery-dot').forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === index);
+                dot.classList.toggle('active', idx === currentIndex);
             });
         }
 
         function goToSlide(index) {
-            currentIndex = (index + slides.length) % slides.length;
-            gallerySlider.scrollTo({
-                left: currentIndex * gallerySlider.clientWidth,
-                behavior: 'smooth'
-            });
-            updateDots(currentIndex);
+            currentIndex = (index + totalSlides) % totalSlides;
+            sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateDots();
         }
 
         function startAutoSlide() {
@@ -180,24 +180,26 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
 
-        // Sinkronkan indikator saat pengguna menggeser manual
-        let scrollTimeout;
-        gallerySlider.addEventListener('scroll', () => {
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                const newIndex = Math.round(gallerySlider.scrollLeft / gallerySlider.clientWidth);
-                if (newIndex !== currentIndex && newIndex >= 0 && newIndex < slides.length) {
-                    currentIndex = newIndex;
-                    updateDots(currentIndex);
-                }
-            }, 100);
-        });
+        // Dukungan geser (swipe) di layar sentuh HP
+        sliderTrack.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            clearInterval(autoSlideTimer);
+        }, { passive: true });
 
-        // Jeda auto-slide saat disentuh/di-hover
-        gallerySlider.addEventListener('touchstart', () => clearInterval(autoSlideTimer), { passive: true });
-        gallerySlider.addEventListener('touchend', () => resetAutoSlide(), { passive: true });
-        gallerySlider.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
-        gallerySlider.addEventListener('mouseleave', () => resetAutoSlide());
+        sliderTrack.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (diff > 50) {
+                goToSlide(currentIndex + 1);
+            } else if (diff < -50) {
+                goToSlide(currentIndex - 1);
+            }
+            resetAutoSlide();
+        }, { passive: true });
+
+        // Jeda auto-slide saat hover mouse di desktop
+        sliderTrack.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+        sliderTrack.addEventListener('mouseleave', () => resetAutoSlide());
 
         startAutoSlide();
     }
