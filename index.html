@@ -184,22 +184,30 @@
                     <div class="timeline-item right animated-section">
                         <div class="timeline-content">
                             <p class="date">22 Januari 2027</p>
-                            <h4>Menuju Hari Bahagia</h4>
-                            <p>Setelah melalui proses yang penuh doa, persiapan, dan dukungan dari keluarga serta orang-orang tercinta, kami memantapkan hati untuk melangkah menuju pernikahan sebagai awal kehidupan baru yang penuh harapan, cinta, dan keberkahan.</p>
+                            <h4>Akad Nikah</h4>
+                            <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengikat janji suci pernikahan sebagai langkah awal membangun rumah tangga yang sakinah, mawaddah, warahmah.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left animated-section">
+                        <div class="timeline-content">
+                            <p class="date">24 Januari 2027</p>
+                            <h4>Resepsi Pernikahan</h4>
+                            <p>Sebagai ungkapan rasa syukur, kami mengundang keluarga, kerabat, dan sahabat tercinta untuk hadir berbagi kebahagiaan serta memberikan doa restu pada hari bahagia kami.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- SECTION GALLERY (GESER KE SAMPING) -->
+            <!-- SECTION GALLERY (1 FOTO PER SLIDE, AUTO-SLIDE & BISA DIGESER) -->
             <div class="gallery-section animated-section section-premium" id="sec-gallery">
                 <div class="ornament top-right flower-style-3"></div>
                 <div class="ornament watermark center-watermark flower-watermark-2"></div>
                 
                 <h2 class="section-title">Gallery Foto</h2>
-                <div class="gallery-carousel-wrapper">
+                <div class="gallery-slider-container">
                     <button class="carousel-btn prev-btn" id="gallery-prev" aria-label="Foto sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
-                    <div class="gallery-carousel" id="gallery-carousel">
+                    
+                    <div class="gallery-slider" id="gallery-slider">
                         <div class="gallery-slide">
                             <img src="photo/WhatsApp Image 2026-12-21 at 13.49.55.jpeg" alt="Lamaran Ani & Budi" class="gallery-item ratio-3-4" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=500';">
                         </div>
@@ -213,9 +221,13 @@
                             <img src="photo/foto pengantin wanita.jpeg" alt="Fitri Ani, S.Sos." class="gallery-item ratio-3-4" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=500';">
                         </div>
                     </div>
+
                     <button class="carousel-btn next-btn" id="gallery-next" aria-label="Foto berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-                <p class="gallery-swipe-hint"><i class="fa-solid fa-arrows-left-right"></i> Geser ke samping untuk melihat foto</p>
+
+                <!-- Indikator titik -->
+                <div class="gallery-dots" id="gallery-dots"></div>
+                <p class="gallery-swipe-hint"><i class="fa-solid fa-arrows-left-right"></i> Geser ke samping atau tunggu berganti otomatis</p>
             </div>
             
             <!-- SECTION RSVP / GUESTBOOK -->
@@ -278,7 +290,8 @@
             <div class="card-footer animated-section section-premium" id="sec-footer">
                 <div class="ornament bottom-center big-flower-footer"></div>
                 <div class="ornament top-left small-floral-footer"></div>
-                <p>Terima Kasih</p>
+                <p class="footer-thanks">Terima Kasih</p>
+                <p class="footer-credit">Powered by <span>Vani Creative Hub</span></p>
             </div>
         </div>
     </div>
