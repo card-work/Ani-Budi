@@ -495,53 +495,43 @@ a:hover {
 .timeline-content h4 { font-family: var(--font-subheading); font-weight: 700; margin: 5px 0 10px 0; color: var(--color-heading); font-size: 1.25rem; }
 .timeline-content p { font-size: 0.85rem; line-height: 1.75; margin: 0; color: var(--color-body); text-align: justify; font-weight: 400; }
 
-/* --- GALLERY (HORIZONTAL CAROUSEL / SLIDER) --- */
+/* --- GALLERY (1 FOTO PER SLIDE, AUTO-SLIDE & BISA DIGESER) --- */
 .gallery-section { padding: 65px 25px; border-top: 1px solid var(--color-border); }
-.gallery-carousel-wrapper {
+.gallery-slider-container {
     position: relative;
+    max-width: 340px;
+    margin: 25px auto 0 auto;
     display: flex;
     align-items: center;
-    margin-top: 25px;
-    width: 100%;
 }
-.gallery-carousel {
+.gallery-slider {
     display: flex;
-    gap: 16px;
+    width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 10px 4px 16px 4px;
-    width: 100%;
+    border-radius: 22px;
+    border: 2px solid var(--color-border);
+    box-shadow: 0 15px 40px rgba(138, 36, 54, 0.14);
+    background-color: #ffffff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
 }
-.gallery-carousel::-webkit-scrollbar {
-    height: 6px;
-}
-.gallery-carousel::-webkit-scrollbar-track {
-    background: var(--bg-section);
-    border-radius: 10px;
-}
-.gallery-carousel::-webkit-scrollbar-thumb {
-    background: var(--color-accent);
-    border-radius: 10px;
+.gallery-slider::-webkit-scrollbar {
+    display: none;
 }
 .gallery-slide {
-    flex: 0 0 72%;
-    max-width: 300px;
+    flex: 0 0 100%;
+    width: 100%;
     scroll-snap-align: center;
-    border-radius: 22px;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    box-shadow: 0 12px 30px rgba(138, 36, 54, 0.12);
-    background-color: #ffffff;
-    transition: var(--transition-smooth);
-}
-.gallery-slide:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(138, 36, 54, 0.18);
+    scroll-snap-stop: always;
 }
 .gallery-slide .gallery-item {
     display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
     cursor: pointer;
 }
 .carousel-btn {
@@ -549,8 +539,8 @@ a:hover {
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: 1px solid var(--color-border);
     background: rgba(255, 255, 255, 0.92);
@@ -566,12 +556,34 @@ a:hover {
     background: var(--color-primary);
     color: #ffffff;
 }
-.prev-btn { left: 6px; }
-.next-btn { right: 6px; }
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+.gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.gallery-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-border);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.gallery-dot.active {
+    background-color: var(--color-primary);
+    width: 24px;
+    border-radius: 10px;
+}
 .gallery-swipe-hint {
     font-size: 0.78rem;
     color: var(--color-caption);
-    margin: 8px 0 0 0;
+    margin: 10px 0 0 0;
     font-style: italic;
 }
 
@@ -648,7 +660,30 @@ a:hover {
 }
 .gift-box .copy-button:hover { background: linear-gradient(135deg, #A63F4E, #8A2436) !important; transform: translateY(-1px); }
 
-.card-footer { padding: 65px 20px; font-family: var(--font-heading); font-size: 3.2rem; color: #ffffff; z-index: 2; }
+/* --- FOOTER --- */
+.card-footer {
+    padding: 55px 20px 35px 20px;
+    color: #ffffff;
+    z-index: 2;
+    text-align: center;
+}
+.footer-thanks {
+    font-family: var(--font-heading);
+    font-size: 3.2rem;
+    margin: 0 0 18px 0;
+    color: #ffffff;
+}
+.footer-credit {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+.footer-credit span {
+    font-weight: 600;
+    color: var(--color-gold);
+}
 
 /* --- CONTROLS & MODALS --- */
 .floating-controls { position: fixed; bottom: 25px; right: 25px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
@@ -672,7 +707,6 @@ a:hover {
     .mempelai-divider-ampersand { padding: 5px 0; transform: rotate(0deg); font-size: 2.5rem; }
     .mempelai-photo-wrapper { max-width: 190px; }
     .mempelai-name { font-size: 1.2rem; }
-    .gallery-slide { flex: 0 0 80%; }
     .event-details { padding: 45px 15px; }
     .resepsi-master-wrapper { padding: 16px 10px; border-radius: 20px; }
     .event-card-v2 { padding: 15px 10px; }
